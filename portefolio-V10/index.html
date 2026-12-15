@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-PT">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portefólio pessoal de Estudando-288, futuro programador web em Praia. Apresentação, percurso de formação e projetos práticos." />
+  <meta name="author" content="Estudando-288" />
+  <title>Estudando-288 | Portefólio</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/aaa.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <header id="topo">
+    <!-- Fotografia (imagens/foto.svg, 160 x 160, com alt), nome num h1 e frase de apresentação -->
+    <div id="profile-photo" class="images-profile">
+      <img src="images/foto.svg" alt="Perfil-Estudando-288" width="100%" height="100%">
+    </div>
+
+    <div>
+      <h1>Estudando-288</h1>
+      <p>Futuro Programador <i><b>Web Full Stack</b></i> em Cabo Verde</p>
+    </div>
+    <nav id="menu">
+      <ul>
+        <li><a href="index.html" class="ativo">Início</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="contactos.html">Contactos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="px-32 py-16">
+
+    <section id="sobre-mim">
+      <!-- Sobre mim: h2, dois parágrafos, h3 "Competências em desenvolvimento",
+         lista class="etiquetas" e caixa aside class="curiosidade" -->
+
+      <h2>Sobre mim</h2>
+
+      <p>
+        Sou Estudando-288, estudante na Labanta Academia, no curso
+        <strong>Desenvolvimento Web Full Stack</strong>. Sou curioso,
+        dedicado e com vontade de aprender coisas novas na área da tecnologia.
+      </p>
+
+      <p>
+        Tenho interesse em desenvolvimento web, programação e cibersegurança.
+        Quero aprender a criar sites modernos, funcionais e seguros,
+        utilizando diferentes tecnologias.
+      </p>
+
+      <p>
+        O meu objetivo é tornar-me um programador Full Stack profissional,
+        desenvolver projetos úteis e contribuir para a criação de soluções
+        tecnológicas que facilitem a vida das pessoas.
+      </p>
+
+      <h3>Competências em desenvolvimento</h3>
+
+      <ul class="etiquetas">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Git e GitHub</li>
+        <li>Desenvolvimento Web</li>
+        <li>Design Responsivo</li>
+        <li>Node.js</li>
+        <li>Cibersegurança</li>
+      </ul>
+
+      <aside class="curiosidade">
+        <h3>Uma curiosidade sobre mim</h3>
+        <p>
+          Gosto de explorar novas tecnologias, descobrir como as coisas
+          funcionam por trás dos sites e compreender como a programação
+          pode resolver problemas do dia a dia.
+        </p>
+      </aside>
+    </section>
+
+
+
+    <section id="apresentacao">
+      <!-- Apresentação em vídeo -->
+      <h2>A minha apresentação</h2>
+
+      <figure>
+        <video controls poster="images/001.png" width="640" height="360">
+
+          <source src="video/DODA - Kinu KG X Elvis Mendes X Keven MP X Elvis Kandjulado - MP Records (1080p, h264).mp4"
+            type="video/mp4">
+
+          <track src="legendas/apresentacao.vtt" kind="captions" srclang="pt" label="Português" default>
+
+          O teu navegador não suporta a reprodução de vídeos.
+        </video>
+
+        <figcaption>
+          Vídeo de apresentação pessoal: conheça o meu percurso,
+          os meus interesses e os meus objetivos no desenvolvimento web.
+        </figcaption>
+      </figure>
+    </section>
+
+
+
+    <section id="percurso">
+      <!-- O meu percurso: h2, parágrafo e tabela dentro de
+         div class="tabela-responsiva" -->
+
+      <h2>O meu percurso</h2>
+
+      <h3>Curso Desenvolvimento Web</h3>
+
+      <div class="tabela-responsiva">
+        <table class="table-auto">
+          <thead class="border-b-1">
+            <tr>
+              <th class="p-2">Área de aprendizagem</th>
+              <th class="p-2">Tecnologias</th>
+              <th class="p-2">Estado</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Estrutura Web</td>
+              <td>HTML5</td>
+              <td>Em aprendizagem</td>
+            </tr>
+
+            <tr>
+              <td>Estilização Web</td>
+              <td>CSS3</td>
+              <td>Em aprendizagem</td>
+            </tr>
+
+            <tr>
+              <td>Programação</td>
+              <td>JavaScript</td>
+              <td>Em aprendizagem</td>
+            </tr>
+
+            <tr>
+              <td>Controlo de versões</td>
+              <td>Git e GitHub</td>
+              <td>Em aprendizagem</td>
+            </tr>
+
+            <tr>
+              <td>Desenvolvimento Back-end</td>
+              <td>Node.js</td>
+              <td>Por aprofundar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Estou empenhado em melhorar as minhas capacidades através de
+        exercícios práticos e da criação de projetos. No futuro, quero
+        tornar-me um programador Full Stack qualificado, capaz de desenvolver
+        aplicações modernas, funcionais e seguras.
+      </p>
+    </section>
+
+    <section id="feedback">
+      <!-- O que dizem de mim -->
+      <h2>O que dizem de mim</h2>
+
+      <article class="cartao">
+        <blockquote>
+          <p>"Hoj Almussu eh garantidu."</p>
+        </blockquote>
+        <p>— Tiago Soares</p>
+      </article>
+
+      <article class="cartao">
+        <blockquote>
+          <p>"Ate ki eh bon go."</p>
+        </blockquote>
+        <p>— Erica Barros</p>
+      </article>
+
+      <article class="cartao">
+        <blockquote>
+          <p>"Kre bu ta intendi."</p>
+        </blockquote>
+        <p>— Tiza Mendonça</p>
+      </article>
+
+      <article class="cartao">
+        <blockquote>
+          <p>"Bo ka normal."</p>
+        </blockquote>
+        <p>— Edson & Leandro</p>
+      </article>
+
+      <article class="cartao">
+        <blockquote>
+          <p>"Djan komessa ku panha."</p>
+        </blockquote>
+        <p>— Erik</p>
+      </article>
+    </section>
+
+    <section id="contacto">
+      <!-- Contacto rápido -->
+      <h2>Vamos conversar?</h2>
+
+      <p>
+        Tens alguma ideia, sugestão ou oportunidade de colaboração?
+        Entra em contacto comigo. Será um prazer conversar contigo
+        e conhecer novos projetos.
+      </p>
+
+      <div class="acoes">
+        <a href="mailto:estudando288@gmail.com" class="botao">
+          Enviar E-mail
+        </a>
+
+        <a href="https://github.com/estudando288-ui" target="_blank" rel="noopener noreferrer" class="botao">
+          Visitar GitHub
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="final">
+    <p>&copy; 2026 Estudando-288. Todos os direitos reservados.</p>
+
+    <ul class="redes">
+      <li>
+        <a href="mailto:estudando288@gmail.com">E-mail</a>
+      </li>
+
+      <li>
+        <a href="https://github.com/estudando288-ui" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </li>
+    </ul>
+
+    <p><a href="#topo">Voltar ao topo</a></p>
+  </footer>
+
+</body>
+
+</html>

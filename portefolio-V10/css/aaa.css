@@ -1,0 +1,624 @@
+
+/* ==========================================================================
+   Portefólio Pessoal — Estudando-288
+   Folha de Estilos Principal (mobile-first)
+   As cores e as medidas que se repetem estão em variáveis, no :root.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Base: caixas, corpo da página e largura do conteúdo
+   -------------------------------------------------------------------------- */
+
+/* Variáveis: a paleta e as medidas que se repetem, num só sítio. */
+:root {
+    --cor-principal: #0f766e;
+    --cor-principal-escura: #115e59;
+    --cor-principal-media: #99f6e4;
+    --cor-principal-clara: #f0fdfa;
+    --cor-titulos: #134e4a;
+    --cor-texto: #1f2937;
+    --cor-texto-secundario: #6b7280;
+    --cor-bordas: #e5e7eb;
+    --cor-bordas-campos: #d1d5db;
+    --cor-fundo: #f8fafc;
+    --cor-fundo-header: #fefefe;
+    --cor-branca: #ffffff;
+    --cor-realce: #ea580c;
+    --cor-realce-clara: #fff7ed;
+
+    --raio: 12px;
+    --sombra: 0 2px 8px rgba(15, 23, 42, 0.08);
+    --sombra-forte: 0 8px 20px rgba(15, 23, 42, 0.14);
+
+    --largura-conteudo: 1100px;
+}
+
+/* Aplicar box-sizing a todos os elementos */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Configuração geral da página */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* Conteúdo principal centrado */
+main {
+    width: 90%;
+    max-width: var(--largura-conteudo);
+    margin: 30px auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Texto e fontes
+   -------------------------------------------------------------------------- */
+
+/* Títulos */
+h1,
+h2,
+h3,
+h4 {
+    font-family: "Poppins", Arial, sans-serif;
+    color: var(--cor-titulos);
+    line-height: 1.3;
+}
+
+/* Tamanho dos títulos */
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+    border-bottom: 2px solid var(--cor-principal-media);
+    padding-bottom: 8px;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+/* Parágrafos e elementos textuais */
+p,
+li,
+label,
+input,
+textarea,
+select,
+button,
+a,
+figcaption {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+/* Links */
+a {
+    color: var(--cor-principal-escura);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--cor-realce);
+}
+
+/* Imagens */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Figuras */
+figure {
+    margin: 20px 0;
+    text-align: center;
+}
+
+figcaption {
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+/* Vídeos */
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--raio);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Cabeçalho, menu e rodapé
+   -------------------------------------------------------------------------- */
+
+/* Cabeçalho */
+header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 25px 15px;
+    background-color: var(--cor-fundo-header);
+    border-bottom: 4px solid var(--cor-bordas);
+    box-shadow: var(--sombra-forte);
+}
+
+/* Fotografia de perfil */
+#topo > img {
+    padding: 3px;
+    margin: 5px;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: var(--cor-bordas);
+    border: 3px solid var(--cor-principal);
+    transition: transform 0.3s ease;
+}
+
+#topo > img:hover {
+    transform: scale(1.05);
+}
+
+/* Título do cabeçalho */
+header h1 {
+    color: var(--cor-titulos);
+    margin: 12px 0;
+}
+
+/* Menu de navegação */
+#topo nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    list-style: none;
+    margin: 0 0 15px;
+    padding: 0;
+}
+
+#topo nav ul li {
+    padding: 4px 10px;
+    border-bottom: 2px solid var(--cor-texto);
+    transition: all 0.3s ease;
+}
+
+#topo nav ul li:hover {
+    border-radius: 8px;
+    background-color: var(--cor-realce-clara);
+    border-bottom-color: var(--cor-realce);
+}
+
+#topo nav ul a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-size: 1rem;
+}
+
+/* Rodapé */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    padding: 25px 15px;
+    margin-top: 40px;
+
+    background-color: var(--cor-titulos);
+    color: var(--cor-branca);
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+footer a {
+    color: var(--cor-principal-media);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--cor-branca);
+    text-decoration: underline;
+}
+
+/* Lista de redes sociais */
+.redes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+
+    list-style: none;
+    margin: 10px 0;
+    padding: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Tabelas e formulários
+   -------------------------------------------------------------------------- */
+
+/* Permite deslocar tabelas horizontalmente em ecrãs pequenos */
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+/* Tabela */
+table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+    background-color: var(--cor-branca);
+}
+
+/* Cabeçalho da tabela */
+thead {
+    background-color: var(--cor-principal);
+    color: var(--cor-branca);
+}
+
+th,
+td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-bordas);
+}
+
+/* Linhas alternadas */
+tbody tr:nth-child(even) {
+    background-color: var(--cor-principal-clara);
+}
+
+/* Efeito ao passar o rato */
+tbody tr:hover {
+    background-color: var(--cor-realce-clara);
+}
+
+/* Legenda da tabela */
+caption {
+    padding: 12px;
+    font-weight: bold;
+    color: var(--cor-titulos);
+}
+
+/* Fieldset */
+fieldset {
+    border: 1px solid var(--cor-bordas-campos);
+    border-radius: var(--raio);
+    padding: 20px;
+    margin: 20px 0;
+    background-color: var(--cor-branca);
+}
+
+/* Legenda */
+legend {
+    padding: 0 10px;
+    font-weight: bold;
+    color: var(--cor-titulos);
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Campos de formulário */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 15px;
+
+    border: 1px solid var(--cor-bordas-campos);
+    border-radius: 8px;
+    background-color: var(--cor-branca);
+    color: var(--cor-texto);
+}
+
+/* Área de texto */
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Foco nos campos */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--cor-principal);
+    border-color: var(--cor-principal);
+}
+
+/* Botão de envio */
+button {
+    cursor: pointer;
+    border: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Componentes reutilizáveis (classes)
+   -------------------------------------------------------------------------- */
+
+/* Cartões */
+.cartao {
+    padding: 20px;
+    margin: 18px 0;
+
+    background-color: var(--cor-branca);
+    border: 1px solid var(--cor-bordas);
+    border-left: 4px solid var(--cor-principal);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cartao:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-forte);
+}
+
+/* Citação nos cartões */
+.cartao blockquote {
+    margin: 0;
+    font-style: italic;
+}
+
+.cartao blockquote p {
+    color: var(--cor-texto);
+}
+
+/* Caixa de curiosidade */
+.curiosidade {
+    padding: 18px;
+    margin: 20px 0;
+
+    background-color: var(--cor-principal-clara);
+    border-left: 5px solid var(--cor-principal);
+    border-radius: var(--raio);
+}
+
+/* Destaques */
+.destaque {
+    padding: 18px;
+    margin: 20px 0;
+
+    background-color: var(--cor-realce-clara);
+    border-left: 5px solid var(--cor-realce);
+    border-radius: var(--raio);
+}
+
+/* Botões */
+.botao {
+    display: inline-block;
+    padding: 11px 22px;
+
+    background-color: var(--cor-principal);
+    color: var(--cor-branca);
+
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.botao:hover {
+    background-color: var(--cor-principal-escura);
+    color: var(--cor-branca);
+    transform: translateY(-2px);
+}
+
+/* Etiquetas de competências */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.etiquetas li {
+    padding: 7px 14px;
+
+    background-color: var(--cor-principal-clara);
+    color: var(--cor-principal-escura);
+
+    border: 1px solid var(--cor-principal-media);
+    border-radius: 30px;
+
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Área de ações e botões */
+.acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+/* Grelha de projetos */
+.grelha-projetos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.grelha-projetos .cartao img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Elementos únicos (id)
+   -------------------------------------------------------------------------- */
+
+/* Formulário de contacto */
+#formulario-contacto {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 20px;
+
+    background-color: var(--cor-branca);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+/* Botão do formulário */
+#formulario-contacto button {
+    width: 100%;
+    padding: 12px;
+
+    background-color: var(--cor-principal);
+    color: var(--cor-branca);
+
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+#formulario-contacto button:hover {
+    background-color: var(--cor-principal-escura);
+}
+
+/* Secções */
+main section {
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+/* Evitar que as secções fiquem escondidas ao navegar por âncoras */
+section[id] {
+    scroll-margin-top: 20px;
+}
+
+#menu ul a:active, 
+   #menu ul a.ativo {
+      opacity: 0.5;
+   }
+
+
+/* --------------------------------------------------------------------------
+   7. Ecrãs maiores (media queries)
+   -------------------------------------------------------------------------- */
+
+/* Tablets e computadores */
+@media (min-width: 768px) {
+
+    /* Títulos maiores */
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.4rem;
+    }
+
+    /* Cabeçalho */
+    header {
+        padding: 30px;
+    }
+
+    /* Menu */
+    #topo nav ul {
+        gap: 25px;
+    }
+
+    #topo nav ul a {
+        font-size: 1.1rem;
+    }
+
+    /* Conteúdo principal */
+    main {
+        width: 85%;
+        margin: 40px auto;
+    }
+
+    /* Ações lado a lado */
+    .acoes {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    /* Projetos em duas colunas */
+    .grelha-projetos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Rodapé numa linha */
+    footer {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        text-align: center;
+    }
+
+    /* Formulário */
+    #formulario-contacto {
+        padding: 30px;
+    }
+}
+
+
+/* Ecrãs grandes */
+@media (min-width: 1100px) {
+
+    main {
+        width: 80%;
+    }
+
+    /* Projetos em três colunas */
+    .grelha-projetos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Mais espaço entre secções */
+    main section {
+        padding: 30px 0;
+    }
+}

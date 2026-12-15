@@ -1,0 +1,559 @@
+/* ==========================================================
+   ESTILO.CSS - Folha de estilos única (estilo + temas)
+========================================================== */
+
+
+/* ==========================================================
+   1. TEMAS (variáveis de cor)
+   Para criar um tema novo, copia um bloco e muda as cores.
+========================================================== */
+
+/* Valores por defeito (igual ao tema Light) */
+:root,
+body[data-theme="light"] {
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --card: #f1f5f9;
+    --text: #334155;
+    --heading: #101827;
+    --accent: #0284c7;
+    --border: #e2e8f0;
+    --header: #101827;
+    --header-text: #ffffff;
+    --footer: #101827;
+    --footer-text: #e0e6ed;
+    --button-text: #ffffff;
+}
+
+body[data-theme="dark"] {
+    --background: #111827;
+    --surface: #1f2937;
+    --card: #111827;
+    --text: #d1d5db;
+    --heading: #f9fafb;
+    --accent: #60a5fa;
+    --border: #374151;
+    --header: #030712;
+    --header-text: #ffffff;
+    --footer: #030712;
+    --footer-text: #d1d5db;
+    --button-text: #030712;
+}
+
+body[data-theme="neon"] {
+    --background: #090b18;
+    --surface: #15132c;
+    --card: #0d0b20;
+    --text: #e9fff9;
+    --heading: #00ffb3;
+    --accent: #00ffb3;
+    --border: #00ffb3;
+    --header: #090b18;
+    --header-text: #e9fff9;
+    --footer: #090b18;
+    --footer-text: #e9fff9;
+    --button-text: #090b18;
+}
+
+body[data-theme="ocean"] {
+    --background: #082f49;
+    --surface: #0c4a6e;
+    --card: #082f49;
+    --text: #e0f2fe;
+    --heading: #bae6fd;
+    --accent: #38bdf8;
+    --border: #38bdf8;
+    --header: #082f49;
+    --header-text: #e0f2fe;
+    --footer: #082f49;
+    --footer-text: #e0f2fe;
+    --button-text: #082f49;
+}
+
+
+/* ==========================================================
+   2. BASE
+========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* ==========================================================
+   3. HEADER (fixo no topo)
+========================================================== */
+
+header#topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--header);
+    color: var(--header-text);
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--accent);
+    transition: padding 0.3s ease, background-color 0.3s;
+}
+
+/* Foto de perfil */
+header#topo img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Nome */
+header#topo h1 {
+    font-size: 32px;
+    margin: 10px 0 25px;
+    letter-spacing: 1px;
+    color: var(--heading);
+    transition: all 0.3s ease;
+}
+
+/* Menu */
+header#topo nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+header#topo nav a {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+header#topo nav a:hover {
+    background-color: var(--accent);
+    color: var(--button-text);
+}
+
+/* Seletor de tema */
+.theme-selector {
+    margin-top: 25px;
+}
+
+.theme-selector label {
+    color: var(--header-text);
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.theme-selector select {
+    padding: 10px 15px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   4. HEADER COMPACTO (ao rolar a página)
+   A classe "compacto" é adicionada pelo theme.js
+========================================================== */
+
+header#topo.compacto {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 8px 20px;
+    text-align: left;
+    border-bottom-width: 3px;
+}
+
+header#topo.compacto img {
+    width: 45px;
+    height: 45px;
+    margin: 0;
+    border-width: 2px;
+    box-shadow: none;
+}
+
+header#topo.compacto h1 {
+    font-size: 18px;
+    margin: 0;
+    letter-spacing: 0;
+}
+
+header#topo.compacto nav ul {
+    gap: 8px;
+}
+
+header#topo.compacto nav a {
+    font-size: 14px;
+    padding: 6px 10px;
+}
+
+header#topo.compacto .theme-selector {
+    margin: 0;
+}
+
+header#topo.compacto .theme-selector label {
+    font-size: 14px;
+    margin-right: 6px;
+}
+
+header#topo.compacto .theme-selector select {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+
+/* ==========================================================
+   5. MAIN - CONTEÚDO PRINCIPAL
+========================================================== */
+
+main {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 25px;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+main section {
+    background-color: var(--surface);
+    padding: 35px;
+    margin-bottom: 35px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+main section h2 {
+    color: var(--heading);
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+main section p {
+    font-size: 16px;
+    margin-bottom: 15px;
+    text-align: justify;
+    color: var(--text);
+}
+
+main section strong {
+    color: var(--accent);
+}
+
+main section a {
+    color: var(--accent);
+}
+
+
+/* ==========================================================
+   6. O MEU PERCURSO
+========================================================== */
+
+#percurso h3 {
+    color: var(--accent);
+    font-size: 20px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================================
+   7. TESTEMUNHOS
+========================================================== */
+
+#testemunho article {
+    background-color: var(--card);
+    border-left: 4px solid var(--accent);
+    padding: 20px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s;
+}
+
+#testemunho article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.15);
+}
+
+#testemunho blockquote {
+    margin: 0;
+    color: var(--text);
+    font-style: italic;
+}
+
+#testemunho blockquote p {
+    margin: 0;
+    text-align: left;
+}
+
+/* Nome do cliente (fica por baixo do cartão) */
+#testemunho aside {
+    text-align: right;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 14px;
+    margin: 8px 5px 22px;
+}
+
+
+/* ==========================================================
+   8. FORMULÁRIO - VAMOS CONVERSAR
+========================================================== */
+
+#vamos-conversar form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+#vamos-conversar fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 20px 25px 25px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+#vamos-conversar legend {
+    padding: 0 10px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+#vamos-conversar label {
+    margin-top: 10px;
+    color: var(--heading);
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#vamos-conversar input,
+#vamos-conversar select,
+#vamos-conversar textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#vamos-conversar textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#vamos-conversar input::placeholder,
+#vamos-conversar textarea::placeholder {
+    color: var(--text);
+    opacity: 0.5;
+}
+
+#vamos-conversar input:focus,
+#vamos-conversar select:focus,
+#vamos-conversar textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* Botões */
+.botoes-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#vamos-conversar button {
+    padding: 12px 28px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#vamos-conversar button[type="submit"] {
+    background-color: var(--accent);
+    color: var(--button-text);
+}
+
+#vamos-conversar button[type="reset"] {
+    background-color: transparent;
+    color: var(--accent);
+}
+
+#vamos-conversar button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==========================================================
+   9. TABELA DE HORÁRIO (página Contato)
+========================================================== */
+
+#tabela-horario {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+#tabela-horario caption {
+    color: var(--heading);
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+#tabela-horario th,
+#tabela-horario td {
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    text-align: left;
+    color: var(--text);
+}
+
+#tabela-horario thead th {
+    background-color: var(--accent);
+    color: var(--button-text);
+}
+
+#tabela-horario tbody th {
+    color: var(--heading);
+}
+
+#tabela-horario tbody tr:nth-child(even) {
+    background-color: var(--card);
+}
+
+
+/* ==========================================================
+   10. FOOTER - RODAPÉ
+========================================================== */
+
+footer#final {
+    background: var(--footer);
+    color: var(--footer-text);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 4px solid var(--accent);
+    transition: background-color 0.3s;
+}
+
+footer#final hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+footer#final a {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--button-text);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+footer#final a:hover {
+    background-color: var(--heading);
+    transform: translateY(-3px);
+}
+
+footer#final small {
+    display: block;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--footer-text);
+}
+
+footer#final strong {
+    font-weight: normal;
+}
+
+
+/* ==========================================================
+   11. RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 650px) {
+
+    main {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    main section {
+        padding: 22px;
+    }
+
+    main section h2 {
+        font-size: 22px;
+    }
+
+    header#topo nav ul {
+        gap: 10px;
+    }
+
+    #vamos-conversar fieldset {
+        padding: 15px;
+    }
+
+    #vamos-conversar button {
+        width: 100%;
+    }
+
+    #tabela-horario th,
+    #tabela-horario td {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+}

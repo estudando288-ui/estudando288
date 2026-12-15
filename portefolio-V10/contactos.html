@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-PT">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Portefólio pessoal de Estudando-288, futuro programador web em Praia. Apresentação, percurso de formação e projetos práticos." />
+  <meta name="author" content="Estudando-288" />
+  <title>Estudando-288 | Portefólio</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/aaa.css" />
+</head>
+
+<body>
+  <header id="topo">
+    <!-- Fotografia (imagens/foto.svg, 160 x 160, com alt), nome num h1 e frase de apresentação -->
+    <div id="profile-photo" class="images-profile">
+      <img src="images/foto.svg" alt="Perfil-Estudando-288" width="100%" height="100%">
+    </div>
+
+    <div>
+      <h1>Estudando-288</h1>
+      <p>Futuro Programador <i><b>Web Full Stack</b></i> em Cabo Verde</p>
+    </div>
+    <nav id="menu">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="contactos.html" class="ativo">Contactos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="contacto">
+      <!-- Sessão Contatos -->
+      <h2>Contatos</h2>
+      <p>
+        E-mail:<a href="mailto:estudando288@gmail.com" target="_blank" rel="noopener noreferrer">Meu Correio
+          Eletrónico</a> <br>
+        Github: <a href="https://github.com/estudando288-ui">Meu github</a>
+      </p>
+    </section>
+
+    <!--Sessão Conversar-->
+    <section id="vamos-conversar">
+      <h2>Vamos conversar?</h2>
+      <p>
+        Tens alguma dúvida, sugestão ou proposta de colaboração?
+        Entra em contacto comigo através do formulário. Será um prazer conversar contigo!
+      </p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>A sua identificação</legend>
+
+          <label for="nome-completo-vamos-conversar">Nome Completo</label>
+          <input id="nome-completo-vamos-conversar" name="nome-completo-vamos-conversar" type="text"
+            placeholder="Nome Completo">
+
+          <label for="email-completo-vamos-conversar">email</label>
+          <input id="email-completo-vamos-conversar" type="email" placeholder="exemplos@gmail.com">
+
+          <label for="seu-sexo">Género</label>
+          <select name="seu-sexo" id="seu-sexo">
+            <option value="" selected disabled>Escolhe uma opção</option>
+            <option value="m">Masculino</option>
+            <option value="f">Feminino</option>
+            <option value="Outros">Prefiro não dizer</option>
+          </select>
+
+        </fieldset>
+
+        <fieldset>
+          <legend>Envia Sua mensagem</legend>
+
+          <label for="mensagem-vamos-conversar">Sua mensagem</label><br>
+          <textarea id="mensagem-vamos-conversar" name="mensagem-vamos-conversar" cols="30" rows="10">
+                        </textarea>
+
+        </fieldset>
+        <button type="submit">Enviar</button>
+        <button type="reset">Limpar Formulário</button>
+      </form>
+
+    </section>
+
+    <!--Sessão Tabela de disponibilidade-->
+    <section id="horario">
+      <h2>Horário de disponibilidade</h2>
+
+      <table id="tabela-horario">
+        <caption>Horário</caption>
+        <thead>
+          <tr>
+            <th>Dia</th>
+            <th>Horário</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Segunda-Feira</th>
+            <td>09h-17h</td>
+          </tr>
+          <tr>
+            <th scope="row">Terça-Feira</th>
+            <td>Indisponível</td>
+          </tr>
+          <tr>
+            <th scope="row">Quarta-Feira</th>
+            <td>09h-17h</td>
+          </tr>
+          <tr>
+            <th scope="row">Quinta-Feira</th>
+            <td>Indisponível</td>
+          </tr>
+          <tr>
+            <th scope="row">Sexta-Feira</th>
+            <td>09h-17h</td>
+          </tr>
+          <tr>
+            <th scope="row">Sábado</th>
+            <td>Indesponível</td>
+          </tr>
+          <tr>
+            <th scope="row">Domingo</th>
+            <td>Indesponível</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer id="final">
+    <p>&copy; 2026 Estudando-288. Todos os direitos reservados.</p>
+
+    <ul class="redes">
+      <li>
+        <a href="mailto:estudando288@gmail.com">E-mail</a>
+      </li>
+
+      <li>
+        <a href="https://github.com/estudando288-ui" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </li>
+    </ul>
+
+    <p><a href="#topo">Voltar ao topo</a></p>
+  </footer>
+
+</body>
+
+</html>
