@@ -1,0 +1,479 @@
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS
+======================================== */
+
+:root {
+  --bg: #080b14;
+  --surface: #111827;
+  --surface-hover: #182338;
+
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+
+  --yellow: #facc15;
+  --blue: #38bdf8;
+  --pink: #f472b6;
+  --green: #4ade80;
+
+  --border: rgba(255, 255, 255, 0.09);
+
+  --radius: 20px;
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Space Mono', monospace;
+  color: var(--text);
+
+  background:
+    radial-gradient(circle at 10% 10%, #172554 0, transparent 35%),
+    radial-gradient(circle at 90% 80%, #3b0764 0, transparent 30%),
+    var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========================================
+   2. ESTRUTURA PRINCIPAL
+======================================== */
+
+.page {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   3. MENU DE NAVEGAÇÃO
+======================================== */
+
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 30px;
+  padding: 12px;
+
+  background: rgba(17, 24, 39, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  backdrop-filter: blur(12px);
+}
+
+.menu a {
+  padding: 10px 16px;
+
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+
+  border-radius: 10px;
+  transition: var(--transition);
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  color: #fff;
+  background: rgba(56, 189, 248, 0.13);
+}
+
+.menu a[aria-current="page"] {
+  color: var(--blue);
+}
+
+/* ========================================
+   4. CARTÃO DE PERFIL
+======================================== */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  padding: 28px;
+  margin-bottom: 35px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(30, 41, 59, 0.95),
+    rgba(17, 24, 39, 0.95)
+  );
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+
+  padding: 4px;
+
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), #a855f7);
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  border: 3px solid var(--surface);
+}
+
+.profile-text h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(20px, 4vw, 28px);
+  margin-bottom: 10px;
+
+  background: linear-gradient(90deg, #fff, var(--blue));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.profile-text p {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ========================================
+   5. GRELHA DE PROJETOS
+======================================== */
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ========================================
+   6. CARTÕES
+======================================== */
+
+.card.link {
+  --card-color: var(--yellow);
+
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  min-height: 155px;
+  padding: 25px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.95),
+    rgba(15, 23, 42, 0.95)
+  );
+
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--card-color);
+  border-radius: var(--radius);
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+/* Brilho decorativo */
+
+.card.link::before {
+  content: "";
+  position: absolute;
+
+  width: 140px;
+  height: 140px;
+
+  top: -80px;
+  right: -60px;
+
+  background: var(--card-color);
+  opacity: 0.08;
+  filter: blur(35px);
+  border-radius: 50%;
+
+  transition: var(--transition);
+}
+
+.card.link:hover {
+  transform: translateY(-6px);
+
+  background: var(--surface-hover);
+
+  border-color: color-mix(
+    in srgb,
+    var(--card-color) 55%,
+    transparent
+  );
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.3),
+    0 0 20px color-mix(
+      in srgb,
+      var(--card-color) 13%,
+      transparent
+    );
+}
+
+.card.link:hover::before {
+  opacity: 0.2;
+  transform: scale(1.5);
+}
+
+/* Conteúdo do cartão */
+
+.card.link .body {
+  position: relative;
+  z-index: 1;
+}
+
+.card.link h2 {
+  margin-bottom: 13px;
+
+  color: var(--text);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.card.link p {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.card.link p strong {
+  color: var(--card-color);
+  font-weight: 700;
+}
+
+/* ========================================
+   7. CORES DOS CARTÕES
+======================================== */
+
+.card.link.yellow {
+  --card-color: var(--yellow);
+}
+
+.card.link.blue {
+  --card-color: var(--blue);
+}
+
+.card.link.pink {
+  --card-color: var(--pink);
+}
+
+.card.link.green {
+  --card-color: var(--green);
+}
+
+/* ========================================
+   8. ÍCONE DOS CARTÕES
+======================================== */
+
+.icon-btn {
+  position: relative;
+  z-index: 1;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--card-color, var(--blue));
+
+  background: color-mix(
+    in srgb,
+    var(--card-color, var(--blue)) 12%,
+    transparent
+  );
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--card-color, var(--blue)) 30%,
+    transparent
+  );
+
+  border-radius: 12px;
+
+  transition: var(--transition);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card.link:hover .icon-btn {
+  color: var(--bg);
+  background: var(--card-color);
+  transform: rotate(45deg);
+}
+
+/* ========================================
+   9. REDES SOCIAIS
+======================================== */
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+
+  margin-top: 40px;
+}
+
+.socials .icon-btn {
+  --card-color: var(--blue);
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+}
+
+.socials .icon-btn:hover {
+  color: var(--bg);
+  background: var(--blue);
+  transform: translateY(-5px);
+}
+
+/* ========================================
+   10. ACESSIBILIDADE
+======================================== */
+
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   11. ANIMAÇÕES
+======================================== */
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-reveal] {
+  animation: reveal 0.6s ease backwards;
+  animation-delay: calc(var(--i, 0) * 125ms);
+}
+
+/* ========================================
+   12. RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 650px) {
+
+  body {
+    padding: 25px 15px;
+  }
+
+  .links {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card.link {
+    min-height: 135px;
+    padding: 20px;
+  }
+
+  .profile {
+    padding: 22px;
+    gap: 18px;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .menu {
+    gap: 5px;
+  }
+
+  .menu a {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .profile {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .card.link h2 {
+    font-size: 11px;
+  }
+
+  .card.link p {
+    font-size: 10px;
+  }
+}
+
+/* Respeitar preferência de movimento reduzido */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
